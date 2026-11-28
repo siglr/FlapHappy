@@ -388,6 +388,7 @@ export class App {
     this.profileSource=session.profileSource;this.profileMessage=session.profileMessage??'';
     this.paintProfileControls();
     const changed = this.profile?.id !== session.profile?.id;
+    const weightsChanged=this.profile?.weight_kg.light!==session.profile?.weight_kg.light||this.profile?.weight_kg.heavy!==session.profile?.weight_kg.heavy;
     this.profile = session.profile;
     this.validation = this.profile ? validateProfile(this.profile, { liveHandleCount: this.liveCount() }) : null;
     // Never dispose or replace a user's draft when the active aircraft changes.
@@ -397,7 +398,7 @@ export class App {
       this.aglAverage.reset();
       this.smoothAt = 0;
       this.syncSimToProfile();
-    }
+    }else if(weightsChanged)this.syncSimToProfile();
     if (this.profile) {
       this.settings.last_profile_id = this.profile.id;
       if (usesManualBallast(this.profile)) this.settings.ballast_by_profile[this.profile.id] = session.ballast;

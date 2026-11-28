@@ -38,6 +38,23 @@ export function mountDevPanel(container: HTMLElement, app: App, storage?: DevPan
     sim.tick(0);
   }
 
+  const weightRange = h('input', {type:'range',min:'280',max:'1000',step:'1',class:'fh-dev-weight-range','aria-label':'Simulated weight slider (kg)',oninput:(e:Event)=>setWeight(Number((e.target as HTMLInputElement).value),true)}) as HTMLInputElement;
+  const weightNum = h('input',{type:'number',min:'0',step:'1',class:'fh-in fh-dev-weightnum','aria-label':'Simulated weight (kg)',value:c.totalWeightKg===null?'':String(c.totalWeightKg),oninput:(e:Event)=>{const v=(e.target as HTMLInputElement).value;setWeight(v===''?null:Number(v));}}) as HTMLInputElement;
+  function paintWeight():void{
+    const anchors=app.profile?.weight_kg;
+    const values=[anchors?.light,anchors?.heavy,c.totalWeightKg].filter((x):x is number=>typeof x==='number'&&isFinite(x)&&x>=0);
+    const low=Math.min(280,...values.map(Math.floor)),high=Math.max(1000,...values.map(Math.ceil));
+    weightRange.min=String(low);weightRange.max=String(high);
+    weightRange.value=String(c.totalWeightKg!==null&&isFinite(c.totalWeightKg)?Math.max(low,Math.min(high,c.totalWeightKg)):low);
+    weightRange.setAttribute('aria-valuetext',c.totalWeightKg===null?'Unavailable':String(c.totalWeightKg)+' kg');
+    if(document.activeElement!==weightNum)weightNum.value=c.totalWeightKg===null?'':String(c.totalWeightKg);
+  }
+  function setWeight(v:number|null,fromRange=false):void{
+    if(v!==null&&!isFinite(v))return;
+    c.totalWeightKg=v;paintWeight();if(fromRange)weightNum.value=String(v);save();sim.tick(0);
+  }
+  paintWeight();
+
   const aglRange = h('input', { type: 'range', min: '0', max: '2000', step: '10', value: String(c.aglFt), class: 'fh-dev-aglrange', 'aria-label': 'Simulated AGL', oninput: (e: Event) => setAgl(Number((e.target as HTMLInputElement).value)) }) as HTMLInputElement;
   const aglNum = h('input', { type: 'number', min: '0', max: '20000', step: '10', value: String(c.aglFt), class: 'fh-in fh-dev-agl', 'aria-label': 'Simulated height above ground', oninput: (e: Event) => setAgl(Number((e.target as HTMLInputElement).value)) }) as HTMLInputElement;
   function setAgl(v: number): void {
@@ -77,11 +94,11 @@ export function mountDevPanel(container: HTMLElement, app: App, storage?: DevPan
   const count = h('input', { type: 'number', min: '0', max: '16', value: String(c.flapCount), class: 'fh-in fh-dev-count', 'aria-label': 'Simulated flap count', oninput: (e: Event) => { c.flapCount = Math.max(0, Math.round(Number((e.target as HTMLInputElement).value) || 0)); clampFlapIndex(c); showFlap(); save(); sim.tick(0); } }) as HTMLInputElement;
   showFlap();
   app.onDemoProfileChanged=(id,n,virtual)=>{
-    if(id===profileId)return;
+    if(id===profileId){paintWeight();return;}
     const shouldPrime=profileId!==null||virtual;
     profileId=id;
     if(shouldPrime){c.flapCount=n;clampFlapIndex(c);count.value=String(c.flapCount);showFlap();}
-    save();sim.tick(0);
+    paintWeight();save();sim.tick(0);
   };
 
   const toggle = (label: string, key: 'connected' | 'inFlight' | 'onGround', cls: string) =>
@@ -150,7 +167,7 @@ export function mountDevPanel(container: HTMLElement, app: App, storage?: DevPan
         h('span', {}, 'DEV: simulated source'),
         h('button', { class: 'fh-btn fh-dev-reset', type: 'button', onclick: reset }, 'Reset Demo controls')),
       row(lab('IAS'), iasRange, iasNum, lab('kt')),
-      row(lab('Simulated weight (kg)'), h('input', { type: 'number', min: '0', step: '1', class: 'fh-in', value: c.totalWeightKg === null ? '' : String(c.totalWeightKg), 'aria-label': 'Simulated weight (kg)', oninput: (e: Event) => { const v = (e.target as HTMLInputElement).value; c.totalWeightKg = v ? Number(v) : null; save(); sim.tick(0); } })),
+      row(lab('Simulated weight (kg)'),weightRange,weightNum),
       row(lab('AGL'), aglRange, aglNum, lab('ft')),
       row(lab('Wind'), windRange, windNum, lab('kt')),
       row(lab('Flap handle index'), flapBox, lab('count'), count, lab('title'), title),

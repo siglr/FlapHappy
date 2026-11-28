@@ -11,6 +11,23 @@ afterAll(async () => {
 });
 
 describe('dev control panel drives the simulated feed', () => {
+  it('keeps the simulated weight slider and numeric field in sync, including an expanded range and unavailable value', async()=>{
+    const page=await env.newPage('?seed=demo');
+    const range=page.getByRole('slider',{name:'Simulated weight slider (kg)'});
+    const number=page.getByRole('spinbutton',{name:'Simulated weight (kg)'});
+    expect(await range.getAttribute('min')).toBe('280');expect(await range.getAttribute('max')).toBe('1000');
+    for(const value of [280,1000]){
+      await range.evaluate((e:HTMLInputElement,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));},value);
+      expect(await number.inputValue()).toBe(String(value));
+      expect(await page.evaluate(()=> (window as any).__flapHappy.sim.controls.totalWeightKg)).toBe(value);
+    }
+    await number.fill('1200');expect(await range.getAttribute('max')).toBe('1200');expect(await range.inputValue()).toBe('1200');
+    await number.fill('');expect(await range.getAttribute('aria-valuetext')).toBe('Unavailable');
+    expect(await page.evaluate(()=> (window as any).__flapHappy.sim.controls.totalWeightKg)).toBeNull();
+    await range.evaluate((e:HTMLInputElement)=>{e.value='500';e.dispatchEvent(new Event('input',{bubbles:true}));});
+    expect(await number.inputValue()).toBe('500');
+    await page.close();
+  });
   it('IAS slider/number, flap selector, toggles and fault buttons change the display', async () => {
     const page = await env.newPage('?seed=demo', { width: 820, height: 900 });
     await page.fill('.fh-dev-iasnum', '95');
