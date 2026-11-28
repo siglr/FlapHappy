@@ -1,6 +1,8 @@
 import { FileProfileStore } from '../../adapters/electron/file-store';
 import { readFile } from 'node:fs/promises';
 import { PRESETS } from '../../profiles';
+import {DEMO_EXAMPLES} from '../../profiles';
+import snapshot from '../../profiles/demo-wsg-snapshot.json';
 import { PanelRuntime } from '../../app-electron/panel-runtime';
 import { MemoryProfileStore } from '../../adapters/simulated/memory-store';
 import { makeProfile,sample } from './helpers';
@@ -135,6 +137,19 @@ it('uses the authoritative main session for exact auto match, aircraft switches,
   await runtime.chooseProfileSelection('manual',custom.id,null);expect(runtime.getState().profile?.id).toBe(custom.id);
   expect(await runtime.setBallast(0.35,custom.id)).toBe(true);
   await runtime.flush();expect((await store.getSettings()).ballast_by_profile[custom.id]).toBe(0.35);
+});
+it('offline snapshots preserve the three published mappings, weights, speeds, exclusions and separate TAS',()=>{
+ const published=parseWsgCatalog(snapshot.catalog);
+ for(const entry of DEMO_EXAMPLES){
+  const p=entry.profile,base=published.profiles.find(x=>x.variantKey===p.wsg!.variantKey)!;
+  expect(p.demoExample).toBe(true);expect(p.id).toBe('Demo:'+entry.id);
+  expect(p.flaps.map(x=>x.label)).toEqual(base.bands.map(x=>x.label));
+  expect(p.weight_kg).toEqual({light:base.lightWeightKg,heavy:base.heavyWeightKg});
+  expect(p.vs_min.no_ballast_kt).toBe(base.lightStallIasKph!/1.852);
+  expect(p.transitions.map(x=>[x.no_ballast_kt,x.max_ballast_kt,x.exclude_from_display])).toEqual(base.bands.slice(1).map(x=>[x.lightStartKt,x.heavyStartKt,x.excludeFromDisplay]));
+  expect(p.vne).toBeNull();expect(p.wsg!.visualMaxKt).toBeGreaterThan(0);
+  expect(validateProfile(p).ok).toBe(true);
+ }
 });
 it('keeps exact long WSG labels without loosening native custom label validation',()=>{
  const data=fixture();data.profiles[0].bands[1].label='Partial';

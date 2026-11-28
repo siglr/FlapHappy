@@ -10,7 +10,7 @@ import { resetWsgOverrides } from '../core/wsg-overrides';
 import type { WsgAircraftMatch } from '../core/wsg-reference';
 import { profileMatchesTitle } from '../core/profile';
 import { validateProfile } from '../core/validate';
-import { PRESETS, presetById } from '../profiles';
+import { PRESETS, demoPresetById } from '../profiles';
 import { usesManualBallast } from '../core/weight';
 
 export interface PublishedProfileSource {
@@ -155,7 +155,7 @@ export class PanelRuntime {
       try{const match=await this.published.variant(id.slice(4));return match?wsgFlightProfile(match,this.preferences.wsg_profile_overrides):null;}catch{return null;}
     }
     if(this.published&&id.startsWith('Demo:')){
-      const preset=this.sourceKind==='simulated'?presetById(id.slice(5)):null;
+      const preset=this.sourceKind==='simulated'?demoPresetById(id.slice(5)):null;
       return preset?{...preset.profile,id,demoExample:true}:null;
     }
     try{return await this.store.load(id);}catch{return null;}
