@@ -37,37 +37,37 @@
   ],
   "handle_count": 7,
   "vs_min": {
-    "no_ballast_ms": 20.01,
-    "max_ballast_ms": 23.3
+    "no_ballast_ms": 20,
+    "max_ballast_ms": 23.33
   },
   "transitions": [
     {
-      "no_ballast_ms": 20.58,
-      "max_ballast_ms": 25.26,
+      "no_ballast_ms": 20.56,
+      "max_ballast_ms": 25.28,
       "exclude_from_display": true
     },
     {
-      "no_ballast_ms": 21.09,
-      "max_ballast_ms": 27.21
+      "no_ballast_ms": 21.11,
+      "max_ballast_ms": 27.22
     },
     {
-      "no_ballast_ms": 22.79,
-      "max_ballast_ms": 29.73
+      "no_ballast_ms": 22.78,
+      "max_ballast_ms": 29.72
     },
     {
-      "no_ballast_ms": 28.6,
-      "max_ballast_ms": 36.68
+      "no_ballast_ms": 28.61,
+      "max_ballast_ms": 36.67
     },
     {
-      "no_ballast_ms": 41.1,
-      "max_ballast_ms": 51.08
+      "no_ballast_ms": 41.11,
+      "max_ballast_ms": 51.11
     },
     {
-      "no_ballast_ms": 49.7,
-      "max_ballast_ms": 61.12
+      "no_ballast_ms": 49.72,
+      "max_ballast_ms": 61.11
     }
   ],
-  "vne_ms": 76.4,
+  "vne_ms": 76.39,
   "weight_kg": {
     "light": 312,
     "heavy": 500
@@ -90,5 +90,5 @@
   "marker_smoothing_ms": 300,
   "bank_scaling": "off",
   "source": "user",
-  "notes": "Converted from WSG.org catalog revision 27 on 2026-11-29: PZL SZD-56-2 Diana 2 15m (61 Tree) (SZD562-15-61T). VNE is WSG's TAS value (275 km/h). Stall and transition speeds are IAS. Aircraft title matching is not set."
+  "notes": "Fetched anonymously from WSG.org catalog revision 27 on 2026-12-03 and converted by Flap Happy. PZL SZD-56-2 Diana 2 15m (61 Tree) (SZD562-15-61T). VNE is WSG TAS (275 km/h); stall and transition speeds are IAS. MSFS only. Aircraft title matching is not set."
 }

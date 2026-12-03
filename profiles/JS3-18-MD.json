@@ -82,5 +82,5 @@
   "marker_smoothing_ms": 300,
   "bank_scaling": "off",
   "source": "user",
-  "notes": "Converted from WSG.org catalog revision 27 on 2026-11-29: Jonker JS3 Rapture 18m (Madolo) (JS3-18-MD). VNE is WSG's TAS value (292 km/h). Stall and transition speeds are IAS. Aircraft title matching is not set."
+  "notes": "Fetched anonymously from WSG.org catalog revision 27 on 2026-12-03 and converted by Flap Happy. Jonker JS3 Rapture 18m (Madolo) (JS3-18-MD). VNE is WSG TAS (292 km/h); stall and transition speeds are IAS. MSFS only. Aircraft title matching is not set."
 }

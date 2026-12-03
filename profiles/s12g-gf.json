@@ -33,7 +33,7 @@
   ],
   "handle_count": 6,
   "vs_min": {
-    "no_ballast_ms": 20.58,
+    "no_ballast_ms": 20.56,
     "max_ballast_ms": 22.22
   },
   "transitions": [
@@ -43,23 +43,23 @@
       "exclude_from_display": true
     },
     {
-      "no_ballast_ms": 28.91,
-      "max_ballast_ms": 31.12
+      "no_ballast_ms": 28.89,
+      "max_ballast_ms": 31.11
     },
     {
-      "no_ballast_ms": 30.82,
-      "max_ballast_ms": 33.08
+      "no_ballast_ms": 30.83,
+      "max_ballast_ms": 33.06
     },
     {
-      "no_ballast_ms": 35.29,
-      "max_ballast_ms": 37.76
+      "no_ballast_ms": 35.28,
+      "max_ballast_ms": 37.78
     },
     {
-      "no_ballast_ms": 46.66,
+      "no_ballast_ms": 46.67,
       "max_ballast_ms": 50
     }
   ],
-  "vne_ms": 78.35,
+  "vne_ms": 78.33,
   "weight_kg": {
     "light": 780,
     "heavy": 900
@@ -82,5 +82,5 @@
   "marker_smoothing_ms": 300,
   "bank_scaling": "off",
   "source": "user",
-  "notes": "Converted from WSG.org catalog revision 27 on 2026-11-29: Stemme S12-G 25m (GotFriends) (S12G-GF). VNE is WSG's TAS value (282 km/h). Stall and transition speeds are IAS. Aircraft title matching is not set."
+  "notes": "Fetched anonymously from WSG.org catalog revision 27 on 2026-12-03 and converted by Flap Happy. Stemme S12-G 25m (GotFriends) (S12G-GF). VNE is WSG TAS (282 km/h); stall and transition speeds are IAS. MSFS only. Aircraft title matching is not set."
 }
